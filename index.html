@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMIC VOID — Black Hole</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ TOP NAV ═══ -->
+<header class="top-nav">
+    <div class="nav-brand">
+        <div class="brand-icon">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="20" cy="20" rx="10" ry="10" fill="#000" stroke="#8b5cf6" stroke-width="1.5"/>
+                <ellipse cx="20" cy="20" rx="18" ry="5" fill="none" stroke="#8b5cf6" stroke-width="1.2" opacity="0.7"/>
+                <circle cx="20" cy="20" r="3" fill="#8b5cf6" opacity="0.6"/>
+            </svg>
+        </div>
+        <div class="brand-text">
+            <span class="brand-title">COSMIC VOID</span>
+            <span class="brand-sub">BLACK HOLE</span>
+        </div>
+    </div>
+
+    <!-- Only 2 tabs: the explorer view + about guide -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="explore">BLACK HOLE</button>
+        <button class="nav-tab" data-tab="guide">GUIDE</button>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════ MAIN CANVAS ══ -->
+<canvas id="bhCanvas"></canvas>
+
+<!-- ═══════════════════════════════════ LEFT PANEL ═══ -->
+<aside class="panel panel-left" id="leftPanel">
+    <div class="panel-section">
+        <h3 class="panel-title">CONTROLS</h3>
+
+        <div class="control-row">
+            <div class="control-label">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2"/></svg>
+                <span>ROTATE</span>
+            </div>
+            <div class="slider-with-value">
+                <input type="range" id="rotateSlider" class="slider" min="-5" max="5" step="0.05" value="0.5">
+                <span id="rotateValue" class="slider-value">0.5</span>
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l5 5M17 17l-5-5M17 3l-5 5M3 17l5-5"/></svg>
+                <span>SCALE</span>
+            </div>
+            <div class="slider-with-value">
+                <input type="range" id="scaleSlider" class="slider" min="0.2" max="3" step="0.05" value="1">
+                <span id="scaleValue" class="slider-value">1.0×</span>
+            </div>
+        </div>
+
+        <div class="control-row">
+            <div class="control-label">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4v12M4 10h12"/><circle cx="10" cy="10" r="2"/></svg>
+                <span>TRANSLATE</span>
+            </div>
+            <div class="slider-with-value">
+                <input type="range" id="translateSlider" class="slider" min="-30" max="30" step="0.5" value="0">
+                <span id="translateValue" class="slider-value">0</span>
+            </div>
+        </div>
+
+        <!-- View Mode -->
+        <div class="view-mode-section">
+            <div class="control-label-plain">VIEW MODE</div>
+            <div class="view-buttons">
+                <button class="view-btn active" data-mode="realistic">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12a10 10 0 0020 0"/></svg>
+                    <span>Realistic</span>
+                </button>
+                <button class="view-btn" data-mode="wireframe">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="2,12 12,2 22,12 12,22 2,12"/></svg>
+                    <span>Wireframe</span>
+                </button>
+                <button class="view-btn" data-mode="xray">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                    <span>X-Ray</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="control-row time-control">
+            <div class="control-label">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><polyline points="10,6 10,10 13,12"/></svg>
+                <span>TIME CONTROL</span>
+            </div>
+            <div class="slider-with-value">
+                <input type="range" id="timeSlider" class="slider" min="0" max="3" step="0.1" value="1">
+                <span id="timeValue" class="slider-value">1.0×</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-section effects-section">
+        <div class="control-label-plain">EFFECTS</div>
+        <div class="toggle-row">
+            <span>Accretion Disk</span>
+            <label class="toggle">
+                <input type="checkbox" id="diskToggle" checked>
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+        </div>
+        <div class="toggle-row">
+            <span>Gravitational Lensing</span>
+            <label class="toggle">
+                <input type="checkbox" id="lensingToggle" checked>
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+        </div>
+        <div class="toggle-row">
+            <span>Star Field</span>
+            <label class="toggle">
+                <input type="checkbox" id="starFieldToggle" checked>
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+        </div>
+        <div class="toggle-row">
+            <span>Particles</span>
+            <label class="toggle">
+                <input type="checkbox" id="particlesToggle" checked>
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+        </div>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6A7 7 0 0117 10a7 7 0 01-13.5 0"/><polyline points="3,3 3.5,6 6.5,6"/></svg>
+        Reset View
+    </button>
+</aside>
+
+<!-- ══════════════════════════════════ RIGHT PANEL ═══ -->
+<aside class="panel panel-right" id="rightPanel">
+
+    <!-- About Black Holes card -->
+    <div class="about-card">
+        <h3 class="about-title">ABOUT BLACK HOLES</h3>
+        <div class="about-image">
+            <div class="about-img-inner"></div>
+        </div>
+        <p class="about-text">A black hole is a region in space where gravity is so strong that nothing can escape it — not even light.</p>
+        <p class="about-text">They form when massive stars collapse under their own gravity at the end of their life cycle.</p>
+    </div>
+
+    <!-- Structure items (moved from floating overlays) -->
+    <div class="structure-section">
+        <h4 class="structure-heading">STRUCTURE</h4>
+
+        <div class="structure-item" data-highlight="disk">
+            <div class="structure-dot disk-dot"></div>
+            <div class="structure-body">
+                <strong class="structure-name">Accretion Disk</strong>
+                <p class="structure-desc">A swirling disk of superheated gas and dust spiraling into the black hole at near-light speed, glowing brilliantly.</p>
+            </div>
+        </div>
+
+        <div class="structure-item" data-highlight="horizon">
+            <div class="structure-dot horizon-dot"></div>
+            <div class="structure-body">
+                <strong class="structure-name">Event Horizon</strong>
+                <p class="structure-desc">The point of no return. The boundary beyond which nothing — not even light — can escape the gravitational pull.</p>
+            </div>
+        </div>
+
+        <div class="structure-item" data-highlight="singularity">
+            <div class="structure-dot singularity-dot"></div>
+            <div class="structure-body">
+                <strong class="structure-name">Singularity</strong>
+                <p class="structure-desc">The infinitely dense core at the center where all known laws of physics break down completely.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orientation mini-map -->
+    <div class="mini-map">
+        <canvas id="miniMap" width="120" height="90"></canvas>
+        <span class="mini-map-label">ORIENTATION</span>
+    </div>
+</aside>
+
+<!-- ════════════════════════════════ BOTTOM TOOLBAR ══ -->
+<div class="bottom-toolbar" id="bottomToolbar">
+    <button class="tool-btn active" data-tool="orbit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="4"/></svg>
+        <span>Orbit</span>
+    </button>
+    <button class="tool-btn" data-tool="zoom">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span>Zoom</span>
+    </button>
+    <button class="tool-btn" data-tool="pan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 11V6a2 2 0 00-2-2 2 2 0 00-2 2v0M14 10V4a2 2 0 00-2-2 2 2 0 00-2 2v2M10 10.5V6a2 2 0 00-2-2 2 2 0 00-2 2v8"/><path d="M18 11a2 2 0 012 2v2a6 6 0 01-6 6h-2 .5A6.5 6.5 0 016 14.5v-4a2 2 0 012-2 2 2 0 012 2"/></svg>
+        <span>Pan</span>
+    </button>
+    <button class="tool-btn" data-tool="autorotate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Auto Rotate</span>
+    </button>
+</div>
+
+<!-- ═══════════════════════════════════ STATUS BAR ════ -->
+<div class="status-bar">
+    <div class="stat-item">
+        <span class="stat-label">VELOCITY</span>
+        <span class="stat-value accent" id="stat-velocity">0.52c</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-label">DISTANCE</span>
+        <span class="stat-value" id="stat-distance">245.3 M KM</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-label">MASS</span>
+        <span class="stat-value" id="stat-mass">8.91 M☉</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-label">TEMPERATURE</span>
+        <span class="stat-value" id="stat-temperature">10,000 K</span>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════ GUIDE PAGE ════ -->
+<div class="guide-page hidden" id="guidePage">
+    <div class="guide-inner">
+
+        <div class="guide-header">
+            <div class="guide-badge">CONTROLS &amp; GUIDE</div>
+            <h1 class="guide-title">HOW TO USE COSMIC VOID</h1>
+            <p class="guide-subtitle">Everything you need to explore, manipulate, and understand the black hole simulation.</p>
+        </div>
+
+        <div class="guide-grid">
+
+            <!-- ROTATE -->
+            <div class="guide-card">
+                <div class="guide-card-icon" style="--card-color: #8b5cf6;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="10" stroke="#8b5cf6" stroke-width="2"/>
+                        <circle cx="24" cy="24" r="16" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.4"/>
+                        <path d="M10 17 A16 16 0 0 1 38 17" stroke="#00d4ff" stroke-width="2" fill="none" marker-end="url(#ra)"/>
+                        <circle cx="24" cy="24" r="3.5" fill="#8b5cf6"/>
+                        <defs>
+                            <marker id="ra" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L6,3 z" fill="#00d4ff"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#8b5cf6;border-color:rgba(139,92,246,0.3);background:rgba(139,92,246,0.1)">ROTATE</div>
+                    <h3 class="guide-card-title">Spin the Black Hole</h3>
+                    <p class="guide-card-text">The <strong>Rotate slider</strong> continuously spins the black hole around its vertical axis. Drag right to spin faster, drag left for reverse rotation. Setting it to <strong>0</strong> completely stops all rotation — ideal for static observation.</p>
+                    <div class="guide-range-bar">
+                        <span class="range-label">−5 Reverse</span>
+                        <div class="range-track"><div class="range-fill" style="left:50%;width:10%;background:#8b5cf6"></div></div>
+                        <span class="range-label">+5 Fast</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCALE -->
+            <div class="guide-card">
+                <div class="guide-card-icon" style="--card-color: #00d4ff;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="16" y="16" width="16" height="16" stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.5"/>
+                        <rect x="10" y="10" width="28" height="28" stroke="#00d4ff" stroke-width="2"/>
+                        <line x1="24" y1="5" x2="24" y2="1" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#sa)"/>
+                        <line x1="24" y1="43" x2="24" y2="47" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#sb)"/>
+                        <line x1="5"  y1="24" x2="1"  y2="24" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#sc)"/>
+                        <line x1="43" y1="24" x2="47" y2="24" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#sd)"/>
+                        <defs>
+                            <marker id="sa" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5z" fill="#00d4ff"/></marker>
+                            <marker id="sb" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M5,0 L5,5 L0,2.5z" fill="#00d4ff"/></marker>
+                            <marker id="sc" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M5,0 L5,5 L0,2.5z" fill="#00d4ff"/></marker>
+                            <marker id="sd" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0,0 L0,5 L5,2.5z" fill="#00d4ff"/></marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#00d4ff;border-color:rgba(0,212,255,0.3);background:rgba(0,212,255,0.1)">SCALE</div>
+                    <h3 class="guide-card-title">Resize the Black Hole</h3>
+                    <p class="guide-card-text">The <strong>Scale slider</strong> uniformly grows or shrinks the entire black hole — the event horizon sphere, accretion disk, glow halos, and all surrounding effects. Use it to study fine detail up close or pull back for a wide view.</p>
+                    <div class="guide-range-bar">
+                        <span class="range-label">0.2× Tiny</span>
+                        <div class="range-track"><div class="range-fill" style="left:0;width:33%;background:#00d4ff"></div></div>
+                        <span class="range-label">3× Massive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRANSLATE -->
+            <div class="guide-card">
+                <div class="guide-card-icon" style="--card-color: #f59e0b;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="24" r="7" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.4"/>
+                        <circle cx="34" cy="24" r="7" stroke="#f59e0b" stroke-width="2"/>
+                        <circle cx="34" cy="24" r="3" fill="#f59e0b" opacity="0.7"/>
+                        <line x1="21" y1="24" x2="27" y2="24" stroke="#f59e0b" stroke-width="2" marker-end="url(#ta)"/>
+                        <defs>
+                            <marker id="ta" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L6,3z" fill="#f59e0b"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#f59e0b;border-color:rgba(245,158,11,0.3);background:rgba(245,158,11,0.1)">TRANSLATE</div>
+                    <h3 class="guide-card-title">Shift Horizontal Position</h3>
+                    <p class="guide-card-text">The <strong>Translate slider</strong> moves the entire black hole left or right along the horizontal (X) axis. Center at 0, negative values shift left, positive shift right. Useful for positioning the black hole off-center or aligning with a specific view.</p>
+                    <div class="guide-range-bar">
+                        <span class="range-label">−30 Left</span>
+                        <div class="range-track"><div class="range-fill" style="left:50%;width:0%;background:#f59e0b"></div></div>
+                        <span class="range-label">+30 Right</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIME CONTROL -->
+            <div class="guide-card">
+                <div class="guide-card-icon" style="--card-color: #f97316;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="16" stroke="#f97316" stroke-width="2"/>
+                        <line x1="24" y1="24" x2="24" y2="12" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="24" y1="24" x2="33" y2="28" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="24" cy="24" r="2.5" fill="#f97316"/>
+                        <circle cx="24" cy="10" r="1.5" fill="#f97316" opacity="0.5"/>
+                        <circle cx="24" cy="38" r="1.5" fill="#f97316" opacity="0.5"/>
+                        <circle cx="10" cy="24" r="1.5" fill="#f97316" opacity="0.5"/>
+                        <circle cx="38" cy="24" r="1.5" fill="#f97316" opacity="0.5"/>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#f97316;border-color:rgba(249,115,22,0.3);background:rgba(249,115,22,0.1)">TIME CONTROL</div>
+                    <h3 class="guide-card-title">Simulation Speed</h3>
+                    <p class="guide-card-text">The <strong>Time slider</strong> controls how fast the entire simulation runs — disk swirl, particle orbits, photon sphere pulses, and all animated effects. Drag to <strong>0×</strong> to pause everything for a perfect still-frame snapshot. Crank to <strong>3×</strong> for dramatic time-lapse speed.</p>
+                    <div class="guide-range-bar">
+                        <span class="range-label">0× Frozen</span>
+                        <div class="range-track"><div class="range-fill" style="left:0;width:33%;background:#f97316"></div></div>
+                        <span class="range-label">3× Fast</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW MODE -->
+            <div class="guide-card guide-card-wide">
+                <div class="guide-card-icon" style="--card-color: #a78bfa;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="14" stroke="#a78bfa" stroke-width="2"/>
+                        <circle cx="24" cy="24" r="7"  stroke="#00d4ff" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <circle cx="24" cy="24" r="3"  fill="#a78bfa"/>
+                        <line x1="10" y1="24" x2="38" y2="24" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+                        <line x1="24" y1="10" x2="24" y2="38" stroke="#a78bfa" stroke-width="1" opacity="0.4"/>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#a78bfa;border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.1)">VIEW MODE</div>
+                    <h3 class="guide-card-title">Rendering Styles</h3>
+                    <p class="guide-card-text">Switch between three fundamentally different visual modes in the left panel to see the black hole from different analytical perspectives.</p>
+                    <div class="viewmode-grid">
+                        <div class="viewmode-item">
+                            <div class="viewmode-preview realistic-preview">
+                                <div class="vp-bh"></div>
+                                <div class="vp-disk"></div>
+                                <div class="vp-glow"></div>
+                            </div>
+                            <strong>Realistic</strong>
+                            <p>Physically-inspired full render with bloom, disk colour gradients, and gravitational lensing. The default cinematic view as it would appear in space.</p>
+                        </div>
+                        <div class="viewmode-item">
+                            <div class="viewmode-preview wireframe-preview">
+                                <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <ellipse cx="40" cy="30" rx="20" ry="20" stroke="#00d4ff" stroke-width="1" opacity="0.8"/>
+                                    <ellipse cx="40" cy="30" rx="35" ry="8"  stroke="#00d4ff" stroke-width="1" opacity="0.6"/>
+                                    <line x1="20" y1="30" x2="60" y2="30" stroke="#00d4ff" stroke-width="0.5" opacity="0.4"/>
+                                    <line x1="40" y1="10" x2="40" y2="50" stroke="#00d4ff" stroke-width="0.5" opacity="0.4"/>
+                                    <ellipse cx="40" cy="30" rx="10" ry="10" stroke="#8b5cf6" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <strong>Wireframe</strong>
+                            <p>All geometry drawn as glowing edge outlines only. Reveals the raw 3D mesh structure of the sphere, ring geometry, and arc meshes underneath.</p>
+                        </div>
+                        <div class="viewmode-item">
+                            <div class="viewmode-preview xray-preview">
+                                <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <ellipse cx="40" cy="30" rx="22" ry="22" fill="rgba(100,180,255,0.08)" stroke="rgba(100,180,255,0.5)" stroke-width="1"/>
+                                    <ellipse cx="40" cy="30" rx="12" ry="12" fill="rgba(100,200,255,0.15)" stroke="rgba(100,200,255,0.7)" stroke-width="1.2"/>
+                                    <circle  cx="40" cy="30" r="5"  fill="rgba(180,220,255,0.3)"  stroke="rgba(180,220,255,0.9)" stroke-width="1.5"/>
+                                    <ellipse cx="40" cy="30" rx="34" ry="7"  fill="rgba(60,140,255,0.06)" stroke="rgba(60,140,255,0.4)" stroke-width="0.8"/>
+                                </svg>
+                            </div>
+                            <strong>X-Ray</strong>
+                            <p>All surfaces become transparent blue, letting you see every internal layer simultaneously — the nested spheres, disk plane, and arc geometries all at once.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAMERA / NAVIGATION -->
+            <div class="guide-card guide-card-wide">
+                <div class="guide-card-icon" style="--card-color: #34d399;">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="11" stroke="#34d399" stroke-width="2"/>
+                        <ellipse cx="24" cy="24" rx="19" ry="7" stroke="#34d399" stroke-width="1.5" opacity="0.5"/>
+                        <ellipse cx="24" cy="24" rx="7" ry="19" stroke="#34d399" stroke-width="1.5" opacity="0.3"/>
+                        <circle cx="24" cy="24" r="3" fill="#34d399" opacity="0.7"/>
+                    </svg>
+                </div>
+                <div class="guide-card-body">
+                    <div class="guide-card-tag" style="color:#34d399;border-color:rgba(52,211,153,0.3);background:rgba(52,211,153,0.1)">CAMERA &amp; NAVIGATION</div>
+                    <h3 class="guide-card-title">Orbit, Pan &amp; Zoom</h3>
+                    <p class="guide-card-text">Navigate freely around the black hole in 3D space using your mouse. The bottom toolbar also provides quick-select buttons for each mode.</p>
+                    <div class="camera-grid">
+                        <div class="camera-item">
+                            <div class="camera-key">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="2"/><circle cx="7" cy="10" r="1.5" fill="currentColor"/></svg>
+                                Left drag
+                            </div>
+                            <p>Orbit — rotate the camera freely around the black hole in full 3D</p>
+                        </div>
+                        <div class="camera-item">
+                            <div class="camera-key">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="2"/><circle cx="13" cy="10" r="1.5" fill="currentColor"/></svg>
+                                Right drag
+                            </div>
+                            <p>Pan — slide the viewport horizontally and vertically</p>
+                        </div>
+                        <div class="camera-item">
+                            <div class="camera-key">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4v12M7 7l3-3 3 3M7 13l3 3 3-3"/></svg>
+                                Scroll wheel
+                            </div>
+                            <p>Zoom — move closer to the photon sphere or pull way back</p>
+                        </div>
+                        <div class="camera-item">
+                            <div class="camera-key">
+                                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10a7 7 0 107-7 7.5 7.5 0 00-5.2 2.1L3 7"/><path d="M3 3v4h4"/></svg>
+                                Auto Rotate
+                            </div>
+                            <p>Toggle cinematic slow orbit — hands-free continuous rotation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /guide-grid -->
+
+        <!-- Effects section -->
+        <div class="guide-effects-section">
+            <h3 class="guide-effects-title">EFFECTS TOGGLES</h3>
+            <div class="guide-effects-grid">
+                <div class="guide-effect-item">
+                    <div class="effect-dot" style="background:#f97316"></div>
+                    <div>
+                        <strong>Accretion Disk</strong>
+                        <p>Toggle the swirling superheated matter disk. Turning it off reveals the bare event horizon sphere and photon glow.</p>
+                    </div>
+                </div>
+                <div class="guide-effect-item">
+                    <div class="effect-dot" style="background:#8b5cf6"></div>
+                    <div>
+                        <strong>Gravitational Lensing</strong>
+                        <p>Toggles the post-process screen warp that bends light around the black hole's screen position, simulating spacetime curvature.</p>
+                    </div>
+                </div>
+                <div class="guide-effect-item">
+                    <div class="effect-dot" style="background:#e8ecf7"></div>
+                    <div>
+                        <strong>Star Field</strong>
+                        <p>20,000 coloured stars in the background — temperature-mapped from blue giants to red dwarfs. Toggle for a cleaner view.</p>
+                    </div>
+                </div>
+                <div class="guide-effect-item">
+                    <div class="effect-dot" style="background:#fbbf24"></div>
+                    <div>
+                        <strong>Particles</strong>
+                        <p>3,000 glowing particles that orbit and spiral inward, tracing the accretion flow path toward the event horizon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="guide-reset-note">
+            <svg viewBox="0 0 20 20" fill="none" stroke="#8b5cf6" stroke-width="1.5"><path d="M3.5 6A7 7 0 0117 10a7 7 0 01-13.5 0"/><polyline points="3,3 3.5,6 6.5,6"/></svg>
+            <p><strong>Reset View</strong> — Found at the bottom of the left panel. Resets all sliders, scale, position, and camera to their original defaults in one click.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Three.js via importmap -->
+<script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+<script type="module" src="main.js"></script>
+
+</body>
+</html>
